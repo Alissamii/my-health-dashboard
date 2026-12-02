@@ -4,282 +4,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Health Tracker</title>
+<title>Personal Health Dashboard</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
+ margin:0;background:#f4f7fb;color:#27334a;
  font-family:Arial,sans-serif;
- background:#f5f7fb;
- color:#263248;
 }
 header{
- background:linear-gradient(135deg,#8b9cfb,#c5a6f5);
- color:white;padding:28px 20px;
- border-radius:0 0 28px 28px;
+ background:linear-gradient(130deg,#627eea,#9c83e8);
+ color:white;padding:30px 20px;border-radius:0 0 25px 25px;
 }
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-.container{max-width:650px;margin:auto;padding:16px}
+header h1{margin:0;font-size:25px}
+header p{margin:9px 0 0;font-size:14px}
+.container{max-width:1000px;margin:auto;padding:18px}
+.section-title{font-size:19px;margin:25px 0 14px}
+.grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
+}
 .card{
- background:white;padding:18px;
- border-radius:18px;margin-bottom:15px;
- box-shadow:0 3px 12px #00000008;
+ background:white;border-radius:17px;padding:18px;
+ box-shadow:0 3px 15px #26334a0b;
 }
-h2{font-size:18px;margin:0 0 15px}
-.stats{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
+.kpi-label{font-size:13px;color:#788398}
+.kpi-value{font-size:27px;font-weight:bold;margin:12px 0 5px}
+.kpi-note{font-size:12px;color:#929bad}
+.charts{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px;
 }
-.stat{
- background:#f0efff;padding:15px;border-radius:14px;
+.chart{width:100%;height:auto;display:block}
+.chart text{font-size:11px;fill:#788398}
+.legend{font-size:12px;color:#788398}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:13px 9px;text-align:left;border-bottom:1px solid #edf0f5}
+th{color:#7c8799;background:#f8f9fc}
+.tag{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#e8f6ed;color:#32845a;font-size:11px;
 }
-.stat span{font-size:13px;color:#777}
-.stat strong{display:block;font-size:23px;margin-top:7px}
-input,select{
- width:100%;padding:12px;margin:7px 0 12px;
- border:1px solid #ddd;border-radius:10px;
- font-size:15px;background:white;
-}
+.tag.rest{background:#f0eff5;color:#777}
 button{
- border:0;border-radius:11px;padding:12px;
- background:#8998ef;color:white;
- font-size:15px;font-weight:bold;width:100%;
- cursor:pointer;
+ background:#7187e9;color:white;border:0;border-radius:11px;
+ padding:13px 18px;font-size:14px;font-weight:bold;cursor:pointer;
 }
-button:active{opacity:.8}
-.delete{
- width:auto;padding:6px 12px;
- background:#ffe8eb;color:#d34b62;
- font-size:12px;
-}
-.item{
- display:flex;justify-content:space-between;
- align-items:center;padding:12px 0;
- border-bottom:1px solid #eee;gap:8px;
-}
-.item:last-child{border:0}
-.small{font-size:12px;color:#888}
-.water{
- font-size:27px;text-align:center;
- padding:12px;
-}
-.progress{
- background:#eee;height:12px;border-radius:20px;
- overflow:hidden;margin:12px 0;
-}
-.bar{
- background:#8b9cfb;height:100%;width:0%;
-}
-nav{
- display:flex;justify-content:space-around;
- background:white;padding:15px;
- border-radius:16px;margin-bottom:15px;
-}
-nav a{
- color:#7884c9;text-decoration:none;
- font-size:13px;font-weight:bold;
+button.secondary{background:#edf0fc;color:#596dbd}
+.result{line-height:1.9;font-size:14px}
+.result li{margin-bottom:8px}
+.footer{text-align:center;color:#9aa2b1;font-size:12px;padding:25px}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr 1fr}
+ .charts{grid-template-columns:1fr}
+ .container{padding:13px}
+ table{font-size:11px}
+ th,td{padding:10px 5px}
+ .kpi-value{font-size:23px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<h1>♡ My Health Tracker</h1>
-<p>ดูแลสุขภาพของคุณในทุก ๆ วัน</p>
+ <h1>♡ My Health Dashboard</h1>
+ <p>แดชบอร์ดสุขภาพส่วนตัว | ติดตามสุขภาพ 7 วัน</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-<nav>
-<a href="#weight">น้ำหนัก</a>
-<a href="#food">อาหาร</a>
-<a href="#water">น้ำดื่ม</a>
-<a href="#exercise">ออกกำลังกาย</a>
-</nav>
+<h2 class="section-title">📊 ภาพรวมสุขภาพ</h2>
+<div class="grid">
+ <div class="card">
+  <div class="kpi-label">🏃 วันออกกำลังกาย</div>
+  <div class="kpi-value" id="days">0</div>
+  <div class="kpi-note">เป้าหมาย 5 วัน / สัปดาห์</div>
+ </div>
+ <div class="card">
+  <div class="kpi-label">⏱️ เวลาออกกำลังกายรวม</div>
+  <div class="kpi-value" id="minutes">0</div>
+  <div class="kpi-note">นาที / 7 วัน</div>
+ </div>
+ <div class="card">
+  <div class="kpi-label">🌙 ชั่วโมงนอนเฉลี่ย</div>
+  <div class="kpi-value" id="sleep">0</div>
+  <div class="kpi-note">ชั่วโมง / คืน</div>
+ </div>
+ <div class="card">
+  <div class="kpi-label">💧 น้ำเฉลี่ย</div>
+  <div class="kpi-value" id="water">0</div>
+  <div class="kpi-note">ลิตร / วัน</div>
+ </div>
+</div>
 
+<h2 class="section-title">📈 กราฟแนวโน้มสุขภาพ 7 วัน</h2>
+<div class="charts">
+ <div class="card">
+  <h3>🌙 ชั่วโมงการนอน</h3>
+  <svg id="sleepChart" class="chart" viewBox="0 0 440 230"></svg>
+  <p class="legend">เกณฑ์ผู้ใหญ่ทั่วไป: 7–9 ชั่วโมงต่อคืน</p>
+ </div>
+ <div class="card">
+  <h3>💧 ปริมาณน้ำดื่ม</h3>
+  <svg id="waterChart" class="chart" viewBox="0 0 440 230"></svg>
+  <p class="legend">เป้าหมายตัวอย่างในแอป: 2 ลิตร / วัน</p>
+ </div>
+</div>
+
+<h2 class="section-title">📅 ตารางกิจกรรม 7 วัน</h2>
+<div class="card" style="overflow-x:auto">
+ <table>
+  <thead>
+   <tr>
+    <th>วันที่</th>
+    <th>กิจกรรม</th>
+    <th>นาที</th>
+    <th>นอน</th>
+    <th>น้ำ</th>
+   </tr>
+  </thead>
+  <tbody id="activityTable"></tbody>
+ </table>
+</div>
+
+<h2 class="section-title">🩺 ประเมินสุขภาพ</h2>
 <div class="card">
-<h2>📊 ภาพรวมวันนี้</h2>
-<div class="stats">
-<div class="stat">
-<span>🔥 แคลอรีที่ได้รับ</span>
-<strong id="totalCalories">0</strong>
-<span>kcal</span>
-</div>
-<div class="stat">
-<span>💧 ดื่มน้ำแล้ว</span>
-<strong id="totalWater">0</strong>
-<span>ml</span>
-</div>
-<div class="stat">
-<span>⚖️ น้ำหนักล่าสุด</span>
-<strong id="latestWeight">--</strong>
-<span>kg</span>
-</div>
-<div class="stat">
-<span>🏃 ออกกำลังกาย</span>
-<strong id="totalExercise">0</strong>
-<span>นาที</span>
-</div>
-</div>
+ <p class="kpi-label">ผลประเมินจากข้อมูล 7 วันที่แสดงใน Dashboard</p>
+ <div id="assessment" class="result"></div>
+ <button onclick="assess()">🔄 ประเมินสุขภาพอีกครั้ง</button>
 </div>
 
-<div class="card" id="weight">
-<h2>⚖️ บันทึกน้ำหนัก</h2>
-<label>น้ำหนักวันนี้ (kg)</label>
-<input type="number" id="weightInput" placeholder="เช่น 58" step="0.1">
-<button onclick="addWeight()">บันทึกน้ำหนัก</button>
-<div id="weightList"></div>
-</div>
-
-<div class="card" id="food">
-<h2>🍱 บันทึกอาหาร</h2>
-<label>ชื่ออาหาร</label>
-<input id="foodName" placeholder="เช่น ข้าวกะเพราหมู">
-<label>จำนวนแคลอรี (kcal)</label>
-<input type="number" id="foodCalories" placeholder="เช่น 550">
-<button onclick="addFood()">+ เพิ่มอาหาร</button>
-<div id="foodList"></div>
-</div>
-
-<div class="card" id="water">
-<h2>💧 บันทึกการดื่มน้ำ</h2>
-<div class="water">💧 <strong id="waterText">0 ml</strong></div>
-<div class="progress">
-<div class="bar" id="waterBar"></div>
-</div>
-<button onclick="addWater(250)">+ ดื่มน้ำ 250 ml</button>
-<br><br>
-<button onclick="addWater(500)">+ ดื่มน้ำ 500 ml</button>
-</div>
-
-<div class="card" id="exercise">
-<h2>🏃 บันทึกการออกกำลังกาย</h2>
-<label>กิจกรรม</label>
-<select id="exerciseName">
-<option>เดิน</option>
-<option>วิ่ง</option>
-<option>ปั่นจักรยาน</option>
-<option>โยคะ</option>
-<option>เวทเทรนนิ่ง</option>
-<option>เต้น</option>
-<option>อื่น ๆ</option>
-</select>
-<label>ระยะเวลา (นาที)</label>
-<input type="number" id="exerciseMinutes" placeholder="เช่น 30">
-<button onclick="addExercise()">+ บันทึกกิจกรรม</button>
-<div id="exerciseList"></div>
-</div>
-
+<h2 class="section-title">⚙️ ข้อมูลส่วนตัว</h2>
 <div class="card">
-<h2>📅 ประวัติการบันทึก</h2>
-<p class="small">ข้อมูลที่บันทึกในวันนี้จะแสดงด้านบน</p>
-<button onclick="resetToday()" style="background:#f4a0aa">
-ล้างข้อมูลวันนี้
-</button>
+ <label>น้ำหนักตัว (กิโลกรัม)</label>
+ <input id="weightInput" type="number" value="85"
+ style="width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:9px">
+ <label>เป้าหมายออกกำลังกาย (วัน/สัปดาห์)</label>
+ <input id="goalInput" type="number" value="5"
+ style="width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:9px">
+ <button onclick="updateDashboard()">บันทึกข้อมูล</button>
 </div>
 
+<div class="footer">
+ Personal Health Tracker · ดูแลสุขภาพให้ดีขึ้นทุกวัน ♡
 </div>
+</main>
 
 <script>
-const today=()=>new Date().toLocaleDateString('sv-SE');
+// ข้อมูล 7 วัน
+// 7-8 ก.ย. ตามข้อมูลโจทย์
+// 9-13 ก.ย. เป็นข้อมูลตัวอย่างเพื่อเติมให้ครบ 7 วัน
+const records=[
+ {date:"7 ก.ย.",day:"จันทร์",activity:"วิ่ง",minutes:30,sleep:7.2,water:1.8},
+ {date:"8 ก.ย.",day:"อังคาร",activity:"ปั่นจักรยาน",minutes:45,sleep:6.5,water:1.5},
+ {date:"9 ก.ย.",day:"พุธ",activity:"พักผ่อน",minutes:0,sleep:7.8,water:2.0},
+ {date:"10 ก.ย.",day:"พฤหัสบดี",activity:"เดินเร็ว",minutes:30,sleep:7.0,water:2.2},
+ {date:"11 ก.ย.",day:"ศุกร์",activity:"เวทเทรนนิ่ง",minutes:40,sleep:6.8,water:1.7},
+ {date:"12 ก.ย.",day:"เสาร์",activity:"ว่ายน้ำ",minutes:50,sleep:8.0,water:2.3},
+ {date:"13 ก.ย.",day:"อาทิตย์",activity:"พักผ่อน",minutes:0,sleep:7.5,water:2.0}
+];
 
-let data=JSON.parse(localStorage.getItem('healthData'))||{
- weights:[],foods:[],waters:[],exercises:[]
-};
+let goal=5;
+let weight=85;
 
-function save(){
- localStorage.setItem('healthData',JSON.stringify(data));
- render();
+function average(key){
+ return records.reduce((s,r)=>s+r[key],0)/records.length;
 }
 
-function addWeight(){
- let v=parseFloat(document.getElementById('weightInput').value);
- if(!v||v<=0)return alert('กรุณากรอกน้ำหนัก');
- data.weights.push({date:today(),value:v});
- document.getElementById('weightInput').value='';
- save();
+function getStats(){
+ return {
+  days:records.filter(r=>r.minutes>0).length,
+  minutes:records.reduce((s,r)=>s+r.minutes,0),
+  sleep:average("sleep"),
+  water:average("water")
+ };
 }
 
-function addFood(){
- let name=document.getElementById('foodName').value.trim();
- let cal=Number(document.getElementById('foodCalories').value);
- if(!name||!cal||cal<=0)return alert('กรุณากรอกข้อมูลอาหาร');
- data.foods.push({date:today(),name,cal});
- document.getElementById('foodName').value='';
- document.getElementById('foodCalories').value='';
- save();
+function renderTable(){
+ document.getElementById("activityTable").innerHTML=
+ records.map(r=>`
+ <tr>
+  <td>${r.date}<br><small>${r.day}</small></td>
+  <td>${r.activity}</td>
+  <td>${r.minutes}</td>
+  <td>${r.sleep} ชม.</td>
+  <td>${r.water.toFixed(1)} ลิตร</td>
+ </tr>`).join("");
 }
 
-function addWater(amount){
- data.waters.push({date:today(),amount});
- save();
-}
+function drawChart(id,key,max,color,unit){
+ const svg=document.getElementById(id);
+ const left=38,right=415,top=20,bottom=180;
+ const step=(right-left)/6;
+ let html="";
 
-function addExercise(){
- let name=document.getElementById('exerciseName').value;
- let minutes=Number(document.getElementById('exerciseMinutes').value);
- if(!minutes||minutes<=0)return alert('กรุณากรอกเวลา');
- data.exercises.push({date:today(),name,minutes});
- document.getElementById('exerciseMinutes').value='';
- save();
-}
+ for(let i=0;i<=4;i++){
+  let y=bottom-(bottom-top)*i/4;
+  html+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#edf0f5"/>`;
+  html+=`<text x="29" y="${y+4}" text-anchor="end">${(max*i/4).toFixed(1)}</text>`;
+ }
 
-function removeItem(type,index){
- data[type].splice(index,1);
- save();
-}
-
-function resetToday(){
- if(!confirm('ต้องการลบข้อมูลของวันนี้ทั้งหมดใช่ไหม?'))return;
- ['weights','foods','waters','exercises'].forEach(k=>{
- data[k]=data[k].filter(x=>x.date!==today());
+ const pts=records.map((r,i)=>{
+  let x=left+i*step;
+  let y=bottom-(r[key]/max)*(bottom-top);
+  return {x,y,value:r[key],date:r.date};
  });
- save();
+
+ html+=`<polyline points="${pts.map(p=>p.x+","+p.y).join(" ")}"
+ fill="none" stroke="${color}" stroke-width="3"
+ stroke-linecap="round" stroke-linejoin="round"/>`;
+
+ pts.forEach(p=>{
+  html+=`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}"/>`;
+  html+=`<text x="${p.x}" y="${p.y-10}" text-anchor="middle">${p.value}</text>`;
+  html+=`<text x="${p.x}" y="201" text-anchor="middle">${p.date}</text>`;
+ });
+
+ svg.innerHTML=html;
 }
 
-function listItems(id,items,format,type){
- document.getElementById(id).innerHTML=items.map((x,i)=>
- `<div class="item">
- <span>${format(x)}</span>
- <button class="delete" onclick="removeItem('${type}',${data[type].indexOf(x)})">ลบ</button>
- </div>`
- ).join('')||'<p class="small">ยังไม่มีข้อมูล</p>';
+function assess(){
+ const s=getStats();
+ let result=[];
+
+ result.push(s.days>=goal
+ ? `✅ การออกกำลังกาย: ${s.days} วัน จากเป้าหมาย ${goal} วันต่อสัปดาห์ บรรลุเป้าหมายแล้ว`
+ : `⚠️ การออกกำลังกาย: ${s.days} วัน จากเป้าหมาย ${goal} วัน ยังขาดอีก ${goal-s.days} วัน`);
+
+ result.push(s.minutes>=150
+ ? `✅ เวลารวม: ${s.minutes} นาที ผ่านเกณฑ์กิจกรรมระดับปานกลางอย่างน้อย 150 นาทีต่อสัปดาห์ หากกิจกรรมมีความหนักระดับปานกลาง`
+ : `⚠️ เวลารวม: ${s.minutes} นาที ยังไม่ถึงเกณฑ์ 150 นาทีต่อสัปดาห์ หากกิจกรรมมีความหนักระดับปานกลาง`);
+
+ result.push(s.sleep>=7&&s.sleep<=9
+ ? `✅ การนอน: เฉลี่ย ${s.sleep.toFixed(1)} ชั่วโมง อยู่ในช่วงแนะนำ 7–9 ชั่วโมงสำหรับผู้ใหญ่`
+ : `⚠️ การนอน: เฉลี่ย ${s.sleep.toFixed(1)} ชั่วโมง ควรปรับให้ใกล้เคียง 7–9 ชั่วโมงต่อคืน`);
+
+ result.push(s.water>=2
+ ? `✅ การดื่มน้ำ: เฉลี่ย ${s.water.toFixed(2)} ลิตรต่อวัน อยู่ในระดับเป้าหมายตัวอย่าง 2 ลิตร`
+ : `⚠️ การดื่มน้ำ: เฉลี่ย ${s.water.toFixed(2)} ลิตรต่อวัน ต่ำกว่าเป้าหมายตัวอย่าง 2 ลิตร ควรปรับตามความต้องการและกิจกรรม`);
+
+ document.getElementById("assessment").innerHTML=
+ "<ul>"+result.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+}
+
+function updateDashboard(){
+ weight=Number(document.getElementById("weightInput").value)||85;
+ goal=Math.max(1,Number(document.getElementById("goalInput").value)||5);
+ render();
+ alert("บันทึกข้อมูลเรียบร้อย");
 }
 
 function render(){
- let t=today();
- let foods=data.foods.filter(x=>x.date===t);
- let waters=data.waters.filter(x=>x.date===t);
- let exercises=data.exercises.filter(x=>x.date===t);
- let weights=data.weights.filter(x=>x.date===t);
-
- let calories=foods.reduce((s,x)=>s+x.cal,0);
- let water=waters.reduce((s,x)=>s+x.amount,0);
- let minutes=exercises.reduce((s,x)=>s+x.minutes,0);
-
- document.getElementById('totalCalories').textContent=calories;
- document.getElementById('totalWater').textContent=water;
- document.getElementById('waterText').textContent=water+' ml';
- document.getElementById('totalExercise').textContent=minutes;
- document.getElementById('latestWeight').textContent=
- data.weights.length?data.weights[data.weights.length-1].value:'--';
-
- document.getElementById('waterBar').style.width=
- Math.min(water/2000*100,100)+'%';
-
- listItems('weightList',weights,x=>
- '⚖️ '+x.value+' kg', 'weights');
-
- listItems('foodList',foods,x=>
- '🍱 '+x.name+' - '+x.cal+' kcal','foods');
-
- listItems('exerciseList',exercises,x=>
- '🏃 '+x.name+' - '+x.minutes+' นาที','exercises');
+ const s=getStats();
+ document.getElementById("days").textContent=s.days+" วัน";
+ document.getElementById("minutes").textContent=s.minutes;
+ document.getElementById("sleep").textContent=s.sleep.toFixed(1);
+ document.getElementById("water").textContent=s.water.toFixed(2);
+ renderTable();
+ drawChart("sleepChart","sleep",10,"#8d83e8","ชม.");
+ drawChart("waterChart","water",3,"#55b6d5","ลิตร");
+ assess();
 }
-
 render();
 </script>
-
 </body>
 </html>
-
