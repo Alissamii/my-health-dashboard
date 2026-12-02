@@ -1,1 +1,285 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Health Tracker</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f7fb;
+ color:#263248;
+}
+header{
+ background:linear-gradient(135deg,#8b9cfb,#c5a6f5);
+ color:white;padding:28px 20px;
+ border-radius:0 0 28px 28px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+.container{max-width:650px;margin:auto;padding:16px}
+.card{
+ background:white;padding:18px;
+ border-radius:18px;margin-bottom:15px;
+ box-shadow:0 3px 12px #00000008;
+}
+h2{font-size:18px;margin:0 0 15px}
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.stat{
+ background:#f0efff;padding:15px;border-radius:14px;
+}
+.stat span{font-size:13px;color:#777}
+.stat strong{display:block;font-size:23px;margin-top:7px}
+input,select{
+ width:100%;padding:12px;margin:7px 0 12px;
+ border:1px solid #ddd;border-radius:10px;
+ font-size:15px;background:white;
+}
+button{
+ border:0;border-radius:11px;padding:12px;
+ background:#8998ef;color:white;
+ font-size:15px;font-weight:bold;width:100%;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+.delete{
+ width:auto;padding:6px 12px;
+ background:#ffe8eb;color:#d34b62;
+ font-size:12px;
+}
+.item{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:12px 0;
+ border-bottom:1px solid #eee;gap:8px;
+}
+.item:last-child{border:0}
+.small{font-size:12px;color:#888}
+.water{
+ font-size:27px;text-align:center;
+ padding:12px;
+}
+.progress{
+ background:#eee;height:12px;border-radius:20px;
+ overflow:hidden;margin:12px 0;
+}
+.bar{
+ background:#8b9cfb;height:100%;width:0%;
+}
+nav{
+ display:flex;justify-content:space-around;
+ background:white;padding:15px;
+ border-radius:16px;margin-bottom:15px;
+}
+nav a{
+ color:#7884c9;text-decoration:none;
+ font-size:13px;font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>♡ My Health Tracker</h1>
+<p>ดูแลสุขภาพของคุณในทุก ๆ วัน</p>
+</header>
+
+<div class="container">
+
+<nav>
+<a href="#weight">น้ำหนัก</a>
+<a href="#food">อาหาร</a>
+<a href="#water">น้ำดื่ม</a>
+<a href="#exercise">ออกกำลังกาย</a>
+</nav>
+
+<div class="card">
+<h2>📊 ภาพรวมวันนี้</h2>
+<div class="stats">
+<div class="stat">
+<span>🔥 แคลอรีที่ได้รับ</span>
+<strong id="totalCalories">0</strong>
+<span>kcal</span>
+</div>
+<div class="stat">
+<span>💧 ดื่มน้ำแล้ว</span>
+<strong id="totalWater">0</strong>
+<span>ml</span>
+</div>
+<div class="stat">
+<span>⚖️ น้ำหนักล่าสุด</span>
+<strong id="latestWeight">--</strong>
+<span>kg</span>
+</div>
+<div class="stat">
+<span>🏃 ออกกำลังกาย</span>
+<strong id="totalExercise">0</strong>
+<span>นาที</span>
+</div>
+</div>
+</div>
+
+<div class="card" id="weight">
+<h2>⚖️ บันทึกน้ำหนัก</h2>
+<label>น้ำหนักวันนี้ (kg)</label>
+<input type="number" id="weightInput" placeholder="เช่น 58" step="0.1">
+<button onclick="addWeight()">บันทึกน้ำหนัก</button>
+<div id="weightList"></div>
+</div>
+
+<div class="card" id="food">
+<h2>🍱 บันทึกอาหาร</h2>
+<label>ชื่ออาหาร</label>
+<input id="foodName" placeholder="เช่น ข้าวกะเพราหมู">
+<label>จำนวนแคลอรี (kcal)</label>
+<input type="number" id="foodCalories" placeholder="เช่น 550">
+<button onclick="addFood()">+ เพิ่มอาหาร</button>
+<div id="foodList"></div>
+</div>
+
+<div class="card" id="water">
+<h2>💧 บันทึกการดื่มน้ำ</h2>
+<div class="water">💧 <strong id="waterText">0 ml</strong></div>
+<div class="progress">
+<div class="bar" id="waterBar"></div>
+</div>
+<button onclick="addWater(250)">+ ดื่มน้ำ 250 ml</button>
+<br><br>
+<button onclick="addWater(500)">+ ดื่มน้ำ 500 ml</button>
+</div>
+
+<div class="card" id="exercise">
+<h2>🏃 บันทึกการออกกำลังกาย</h2>
+<label>กิจกรรม</label>
+<select id="exerciseName">
+<option>เดิน</option>
+<option>วิ่ง</option>
+<option>ปั่นจักรยาน</option>
+<option>โยคะ</option>
+<option>เวทเทรนนิ่ง</option>
+<option>เต้น</option>
+<option>อื่น ๆ</option>
+</select>
+<label>ระยะเวลา (นาที)</label>
+<input type="number" id="exerciseMinutes" placeholder="เช่น 30">
+<button onclick="addExercise()">+ บันทึกกิจกรรม</button>
+<div id="exerciseList"></div>
+</div>
+
+<div class="card">
+<h2>📅 ประวัติการบันทึก</h2>
+<p class="small">ข้อมูลที่บันทึกในวันนี้จะแสดงด้านบน</p>
+<button onclick="resetToday()" style="background:#f4a0aa">
+ล้างข้อมูลวันนี้
+</button>
+</div>
+
+</div>
+
+<script>
+const today=()=>new Date().toLocaleDateString('sv-SE');
+
+let data=JSON.parse(localStorage.getItem('healthData'))||{
+ weights:[],foods:[],waters:[],exercises:[]
+};
+
+function save(){
+ localStorage.setItem('healthData',JSON.stringify(data));
+ render();
+}
+
+function addWeight(){
+ let v=parseFloat(document.getElementById('weightInput').value);
+ if(!v||v<=0)return alert('กรุณากรอกน้ำหนัก');
+ data.weights.push({date:today(),value:v});
+ document.getElementById('weightInput').value='';
+ save();
+}
+
+function addFood(){
+ let name=document.getElementById('foodName').value.trim();
+ let cal=Number(document.getElementById('foodCalories').value);
+ if(!name||!cal||cal<=0)return alert('กรุณากรอกข้อมูลอาหาร');
+ data.foods.push({date:today(),name,cal});
+ document.getElementById('foodName').value='';
+ document.getElementById('foodCalories').value='';
+ save();
+}
+
+function addWater(amount){
+ data.waters.push({date:today(),amount});
+ save();
+}
+
+function addExercise(){
+ let name=document.getElementById('exerciseName').value;
+ let minutes=Number(document.getElementById('exerciseMinutes').value);
+ if(!minutes||minutes<=0)return alert('กรุณากรอกเวลา');
+ data.exercises.push({date:today(),name,minutes});
+ document.getElementById('exerciseMinutes').value='';
+ save();
+}
+
+function removeItem(type,index){
+ data[type].splice(index,1);
+ save();
+}
+
+function resetToday(){
+ if(!confirm('ต้องการลบข้อมูลของวันนี้ทั้งหมดใช่ไหม?'))return;
+ ['weights','foods','waters','exercises'].forEach(k=>{
+ data[k]=data[k].filter(x=>x.date!==today());
+ });
+ save();
+}
+
+function listItems(id,items,format,type){
+ document.getElementById(id).innerHTML=items.map((x,i)=>
+ `<div class="item">
+ <span>${format(x)}</span>
+ <button class="delete" onclick="removeItem('${type}',${data[type].indexOf(x)})">ลบ</button>
+ </div>`
+ ).join('')||'<p class="small">ยังไม่มีข้อมูล</p>';
+}
+
+function render(){
+ let t=today();
+ let foods=data.foods.filter(x=>x.date===t);
+ let waters=data.waters.filter(x=>x.date===t);
+ let exercises=data.exercises.filter(x=>x.date===t);
+ let weights=data.weights.filter(x=>x.date===t);
+
+ let calories=foods.reduce((s,x)=>s+x.cal,0);
+ let water=waters.reduce((s,x)=>s+x.amount,0);
+ let minutes=exercises.reduce((s,x)=>s+x.minutes,0);
+
+ document.getElementById('totalCalories').textContent=calories;
+ document.getElementById('totalWater').textContent=water;
+ document.getElementById('waterText').textContent=water+' ml';
+ document.getElementById('totalExercise').textContent=minutes;
+ document.getElementById('latestWeight').textContent=
+ data.weights.length?data.weights[data.weights.length-1].value:'--';
+
+ document.getElementById('waterBar').style.width=
+ Math.min(water/2000*100,100)+'%';
+
+ listItems('weightList',weights,x=>
+ '⚖️ '+x.value+' kg', 'weights');
+
+ listItems('foodList',foods,x=>
+ '🍱 '+x.name+' - '+x.cal+' kcal','foods');
+
+ listItems('exerciseList',exercises,x=>
+ '🏃 '+x.name+' - '+x.minutes+' นาที','exercises');
+}
+
+render();
+</script>
+
+</body>
+</html>
+
